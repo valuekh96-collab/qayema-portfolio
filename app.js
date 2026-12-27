@@ -24,7 +24,7 @@ list.addEventListener('click',e=>{const b=e.target.closest('[data-film]');if(b)o
 HALLS.forEach((H,h)=>{if(!h)return;const b=document.createElement('button');b.type='button';b.textContent=H.name;b.dataset.h=h;nav.append(b)});
 let tour=null,flat=true;
 const jump=h=>h>0?$('#l'+h).scrollIntoView({behavior:calm?'auto':'smooth'}):scrollTo(0,0);
-function showFlat(h){flat=true;document.body.classList.add('flat');list.hidden=false;mode.textContent='جولة ثلاثية الأبعاد';tour?.leave();nav.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));scrollTo(0,0);if(h>0)$('#l'+h).scrollIntoView()}
+function showFlat(h){flat=true;document.body.classList.add('flat');list.hidden=false;mode.textContent='جولة ثلاثية الأبعاد';tour?.leave();nav.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));scrollTo(0,0);if(h>0){const g=()=>$('#l'+h).scrollIntoView();g();document.fonts.ready.then(()=>{if(flat)g()})}}
 async function showTour(h){mode.disabled=true;try{tour??=await import('./gallery.js');if(!tour.ok)throw 0;
  flat=false;document.body.classList.remove('flat');list.hidden=true;mode.textContent=phone?'صفحة عادية':'كل الأعمال في صفحة';await tour.enter(h);mode.disabled=false}catch(e){showFlat(h);mode.hidden=true}}
 mode.onclick=()=>flat?showTour(0):showFlat(0);
