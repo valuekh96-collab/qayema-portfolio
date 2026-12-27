@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>إدارة المعرض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Rakkas&display=swap" rel="stylesheet">
+<style>
+:root{--p:#134B57;--d:#0A2C36;--s:#E9A23B;--l:#C5D3D5}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:400 17px/1.7 "IBM Plex Sans Arabic",sans-serif;color:#14282E;background:#F1F5F5}
+header{background:var(--p);color:#fff;padding:18px max(20px,calc(50vw - 430px));display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1,h2{font-family:Rakkas,serif;font-weight:400;line-height:1.3}h1{font-size:32px}h2{font-size:30px;color:var(--p)}
+header a{color:#fff}
+main{max-width:900px;margin:auto;padding:12px 20px 110px}
+section{margin-top:36px}
+section>p{color:#40585F}
+button,.pick{font:inherit;font-weight:700;border:0;cursor:pointer;padding:11px 20px;background:var(--p);color:#fff;border-radius:4px;min-height:46px}
+button.q{background:#fff;color:var(--p);box-shadow:inset 0 0 0 1px var(--l)}button.no{background:#fff;color:#A02B22;box-shadow:inset 0 0 0 1px #E3BDB9}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+.pals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.pals button{background:#fff;color:inherit;padding:0 0 10px;font-weight:500;box-shadow:inset 0 0 0 1px var(--l);overflow:hidden}
+.pals i{display:block;height:64px;margin-bottom:8px}.pals button[aria-pressed=true]{box-shadow:0 0 0 3px var(--s);font-weight:700}
+label{display:block;font-weight:700;margin-top:18px}label small,.hint{font-weight:400;color:#4B636A;font-size:15px}
+input:not([type=file]):not([type=range]),select,textarea{display:block;width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid #8FA6AB;border-radius:4px;background:#fff;margin-top:4px;min-height:48px}
+input[type=range]{width:100%}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.pick{display:inline-block;margin:6px 0 0;background:var(--s);color:var(--d)}input[type=file]:focus-visible+.pick{outline:3px solid var(--d)}
+form{background:#fff;padding:8px 24px 26px;margin-top:14px;border-top:5px solid var(--s)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+#prev img{display:block;max-width:100%;max-height:300px;margin-top:12px;border:1px solid var(--l)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+h3{font-size:19px;margin:26px 0 6px;color:var(--p)}
+ul{list-style:none;padding:0}
+li{display:grid;grid-template-columns:104px 1fr auto;gap:14px;align-items:center;background:#fff;padding:10px;border-bottom:1px solid var(--l)}
+li .th{width:104px;height:66px;object-fit:cover;background:var(--d);display:block}
+li b{display:block;line-height:1.4}li span{font-size:15px;color:#4B636A}
+li div.b{display:flex;gap:6px;flex-wrap:wrap}li button{padding:8px 12px;font-size:15px}
+#msg{position:fixed;inset:auto 0 0;background:var(--d);color:#fff;padding:16px 20px;text-align:center;font-weight:500;z-index:3}#msg.bad{background:#8E251C}
+ol{padding-inline-start:24px}ol li b{display:inline}ol li{display:list-item;background:none;border:0;padding:5px 0}
+@media(max-width:640px){.pals{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}form{padding:4px 16px 22px}li{grid-template-columns:84px 1fr}li .th{width:84px;height:54px}li div.b{grid-column:1/-1}}
+</style></head><body>
+<header><h1>إدارة المعرض</h1><a href="./">فتح المعرض</a></header>
+<main>
+<section id="login" hidden><h2>ربط هذا الجهاز</h2><p>تحتاجين إلى هذه الخطوة مرة واحدة لكل جهاز. رمز الوصول يسمح لهذه الصفحة بتعديل المعرض فقط.</p>
+<ol><li>افتحي <a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">صفحة إنشاء الرمز في GitHub</a>.</li><li>في <b>Repository access</b> اختاري <b>Only select repositories</b> ثم <b dir="ltr" id="rn"></b>.</li><li>في <b>Permissions</b> أضيفي <b>Contents</b> واجعليها <b>Read and write</b>.</li><li>أنشئي الرمز وانسخيه، ثم الصقيه هنا.</li></ol>
+<form id="lf"><label>رمز الوصول<input id="tok" type="password" dir="ltr" autocomplete="off" required></label><div class="acts"><button>ربط الجهاز</button></div></form></section>
+<div id="app" hidden>
+<section><h2>ألوان المعرض</h2><p>اختاري لوحة لتتغيّر ألوان المعرض لكل الزوار.</p><div class="pals" id="pals"></div></section>
+<section id="edit"><h2 id="ft">إضافة مشروع</h2>
+<form id="f"><div class="two"><label>اسم المشروع<input name="title" required maxlength="40"></label><label>القسم<select name="section" required><option value="">اختاري القسم</option><option value="systems">أنظمة وأتمتة</option><option value="video">فيديو وإعلانات</option><option value="design">تصميم</option></select></label></div>
+<label>صورة المشروع أو الفيديو <small id="mh">الصورة تُضبط تلقائيًا. الفيديو بصيغة MP4 وحتى 40 ميغابايت.</small></label><input type="file" id="media" accept="image/*,video/mp4"><label for="media" class="pick">رفع ملف</label>
+<div id="prev"></div><label id="cov" hidden>لقطة غلاف الفيديو<input type="range" id="at" min="0" max="100" value="5"></label>
+<label>وصف قصير<textarea name="text" rows="3" maxlength="320" required></textarea></label>
+<div class="two"><label>التاريخ <small>اختياري</small><input name="date" placeholder="كانون الأول 2026" maxlength="40"></label><label>رابط المشروع <small>اختياري</small><input name="link" type="url" dir="ltr" placeholder="https://"></label></div>
+<label>ملف PDF للمشروع <small>اختياري</small></label><input type="file" id="pdf" accept="application/pdf"><label for="pdf" class="pick">رفع PDF</label> <span id="pn" class="hint"></span>
+<div class="acts"><button id="save">إضافة إلى المعرض</button><button type="button" class="q" id="cancel" hidden>إلغاء التعديل</button></div></form></section>
+<section><h2>المشاريع الحالية</h2><p>الترتيب هنا هو ترتيبها في المعرض، والأحدث أولًا.</p><div id="items"></div></section>
+<section><button class="q" id="out">إلغاء ربط هذا الجهاز</button></section>
+</div></main><div id="msg" role="status" hidden></div><script type="module" src="admin.js"></script></body></html>
